@@ -5,7 +5,6 @@ personal_laptop = hostname == "coniston"
 work_laptop = !personal_laptop
 
 tap "dannycjones/tap"
-tap "creativeprojects/tap" if personal_laptop # resticprofile
 
 tap "hashicorp/tap"
 
@@ -76,7 +75,7 @@ brew "python3"
 brew "pipx"
 brew "restic" if personal_laptop
 cask "rustrover" if work_laptop
-brew "creativeprojects/tap/resticprofile" if personal_laptop
+brew "resticprofile" if personal_laptop
 brew "ripgrep"
 brew "rustup"
 cask "signal" if personal_laptop
