@@ -6,7 +6,8 @@ cmd_installed atuin && eval "$(atuin init zsh --disable-up-arrow)"
 cmd_installed direnv && eval "$(direnv hook zsh)"
 
 attach() {
-    ssh -t $1 "tmux -u -2 -CC new-session -A -s default-session"
+    #ssh -t "$1" "/usr/bin/tmux -u -2 -CC new-session -A -s default-session"
+    ssh -t "$1" "TMUX_BIN=\$(command -v tmux) && \$TMUX_BIN -u -2 -CC new-session -A -s default-session"
 }
 
 if cmd_installed fzf; then
